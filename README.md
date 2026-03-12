@@ -1,320 +1,256 @@
+
 # Handwritten Letter Recognition using Deep Learning
 
 ## Overview
 
-This project implements a handwritten English letter recognition system
-using deep learning. The model is trained on a dataset containing
-thousands of handwritten characters and learns to classify each image as
-one of the 26 English alphabet letters.
+This project implements a handwritten English letter recognition system using deep learning.
+The model is trained on a dataset containing thousands of handwritten characters and learns to classify each image as one of the **26 English alphabet letters**.
 
-A Convolutional Neural Network (CNN) is used to learn patterns in
-handwritten images. After training the model, the system can predict
-letters from:
+A **Convolutional Neural Network (CNN)** is used to learn patterns in handwritten images. After training the model, the system can predict letters from:
 
--   an input image containing a handwritten character
--   a drawing created by the user using the mouse
+- an input image containing a handwritten character
+- a drawing created by the user using the mouse
 
-The project demonstrates how computer vision and deep learning
-techniques can be combined to build a practical handwritten character
-recognition system.
+The goal of this project is to demonstrate how computer vision and deep learning techniques can be combined to build a practical handwritten character recognition system.
 
-------------------------------------------------------------------------
+---
 
-# Key Features
+## Key Features
 
-  -----------------------------------------------------------------------
-  Feature                     Description
-  --------------------------- -------------------------------------------
-  Dataset Training            Uses a dataset of handwritten English
-                              letters for training
+| Feature | Description |
+|------|------|
+| Dataset Training | Uses a dataset of handwritten English letters |
+| Image Prediction | Predicts letters from image files |
+| Drawing Panel | Users can draw letters using the mouse |
+| Image Preprocessing | Images are normalized before prediction |
+| CNN Classification | Uses a convolutional neural network |
+| Visualization | Generates accuracy plot and confusion matrix |
 
-  Image Prediction            Predicts letters from uploaded images
+---
 
-  Drawing Panel               Allows users to draw letters using the
-                              mouse
+## How the System Works
 
-  Image Preprocessing         Cleans and normalizes images before
-                              prediction
+| Step | Process |
+|-----|-----|
+| 1 | Load handwritten letter dataset |
+| 2 | Normalize and reshape images |
+| 3 | Build CNN architecture |
+| 4 | Train the neural network |
+| 5 | Save trained model |
+| 6 | User provides image or drawing |
+| 7 | System predicts the letter |
 
-  CNN Classification          Uses a Convolutional Neural Network for
-                              classification
+---
 
-  Visualization               Generates accuracy plots and confusion
-                              matrix
-  -----------------------------------------------------------------------
+## Data Preprocessing
 
-------------------------------------------------------------------------
-
-# How the System Works
-
-  Step   Process
-  ------ -----------------------------------------------------------
-  1      The handwritten dataset is loaded
-  2      Images are normalized and reshaped
-  3      A CNN model is built using convolution and pooling layers
-  4      The model is trained using the dataset
-  5      The trained model is saved
-  6      Users provide an image or draw a letter
-  7      The system predicts the letter
-
-------------------------------------------------------------------------
-
-# Data Preprocessing
-
-Before training the neural network, the dataset undergoes several
-preprocessing steps to ensure the data is suitable for model training.
+Before training the neural network, the dataset goes through several preprocessing steps.
 
 ### Dataset Loading
 
-The dataset contains handwritten alphabet letters stored in a CSV file.\
-Each row represents one image. The first column is the label
-representing the letter, while the remaining columns contain pixel
-values.
+The dataset contains handwritten letters stored in a CSV file.
+
+Each row represents one image:
+- First column → letter label
+- Remaining columns → pixel values
 
 ### Normalization
 
-Pixel values range between **0 and 255**. These values are scaled to
-**0--1** by dividing by 255.\
-Normalization helps the neural network learn patterns more efficiently.
+Pixel values range from **0–255**.
+They are scaled to **0–1** by dividing by 255.
 
 ### Image Reshaping
 
-The dataset images are stored as flattened pixel values.\
-Before training, each image is reshaped into:
+Images are reshaped into:
 
-28 × 28 × 1
+```
+28 x 28 x 1
+```
 
-Where: - 28 = image height - 28 = image width - 1 = grayscale channel
+Where:
+- 28 = image height
+- 28 = image width
+- 1 = grayscale channel
 
-### Train-Test Split
+### Train Test Split
 
-  Dataset         Purpose
-  --------------- ------------------------------------
-  Training Data   Used to train the neural network
-  Testing Data    Used to evaluate the trained model
+| Dataset | Purpose |
+|------|------|
+| Training Data | Used to train the neural network |
+| Testing Data | Used to evaluate model performance |
 
-Splitting the dataset ensures that the model is evaluated on unseen
-data.
+---
 
-------------------------------------------------------------------------
+## Convolutional Neural Network (CNN)
 
-# Convolutional Neural Network (CNN)
+A CNN is used because it performs very well for **image classification tasks**.
 
-A Convolutional Neural Network is used because it performs extremely
-well in image classification tasks.\
-CNN models automatically learn visual patterns such as:
+CNN models automatically learn features such as:
+- edges
+- curves
+- shapes
+- handwriting structures
 
--   edges
--   curves
--   shapes
--   handwriting structures
+---
 
-These learned features help the model distinguish between different
-letters.
-
-------------------------------------------------------------------------
-
-# Model Architecture
-
-The CNN architecture consists of several layers that process the input
-image step by step.
+## Model Architecture
 
 ### Convolution Layer
+Extracts features such as edges and shapes from images.
 
-The convolution layer scans the image using filters that detect patterns
-like edges and curves.
+### ReLU Activation
+Introduces non‑linearity.
 
-### Activation Function (ReLU)
-
-After convolution, the **ReLU activation function** introduces
-non-linearity so the network can learn complex patterns.
-
+```
 ReLU(x) = max(0, x)
+```
 
-### Pooling Layer
-
-Pooling reduces the spatial size of the feature maps.
-
-Benefits: - reduces computational cost - prevents overfitting -
-preserves important features
-
-The model uses **Max Pooling**.
+### Max Pooling Layer
+Reduces spatial size while keeping important features.
 
 ### Flatten Layer
-
-The flatten layer converts the 2D feature maps into a 1D vector so that
-the data can be processed by fully connected layers.
+Converts feature maps into a vector.
 
 ### Fully Connected Layer
-
-This layer combines extracted features and learns relationships between
-them to determine the correct letter.
+Combines extracted features for classification.
 
 ### Softmax Output Layer
+Outputs probabilities for **26 letters**.
 
-The final layer outputs probabilities for each of the **26 alphabet
-classes**.\
-The letter with the highest probability becomes the predicted output.
+---
 
-------------------------------------------------------------------------
+## Model Training
 
-# Model Training
+| Parameter | Value |
+|------|------|
+| Optimizer | Adam |
+| Loss Function | Sparse Categorical Crossentropy |
+| Epochs | 5 |
+| Batch Size | 32 |
 
-  Parameter       Value
-  --------------- ---------------------------------
-  Optimizer       Adam
-  Loss Function   Sparse Categorical Crossentropy
-  Epochs          5
-  Batch Size      32
+---
 
-### Optimizer
-
-The **Adam optimizer** updates the network weights efficiently during
-training.
-
-### Loss Function
-
-Sparse categorical crossentropy is used because the problem involves
-**multi-class classification (26 letters)**.
-
-------------------------------------------------------------------------
-
-# Model Evaluation
-
-Two methods are used to evaluate model performance.
+## Model Evaluation
 
 ### Accuracy
-
-Accuracy measures how many predictions are correct compared to the total
-number of predictions.
+Measures percentage of correct predictions.
 
 ### Confusion Matrix
+Shows correct and incorrect predictions for each class.
 
-A confusion matrix visualizes how well the model classifies each letter.
+---
 
-It highlights: - correct predictions - misclassified letters
+## Visualization
 
-This helps identify which letters are more difficult for the model to
-distinguish.
+During training two plots are generated:
 
-------------------------------------------------------------------------
+- Accuracy Plot
+- Confusion Matrix
 
-# Visualization
+---
 
-Two plots are generated during training.
+## Technology Stack
 
-### Accuracy Plot
+| Component | Technology |
+|------|------|
+| Programming Language | Python |
+| Deep Learning Framework | TensorFlow / Keras |
+| Data Processing | Pandas |
+| Numerical Computing | NumPy |
+| Visualization | Matplotlib |
+| Image Processing | OpenCV |
 
-Shows how the model accuracy improves during training.
+---
 
-### Confusion Matrix
+## Project Structure
 
-Displays prediction performance across all letter classes.
+```
+Letter_recognition
+│
+├── dataset
+│   └── A_Z Handwritten Data.csv
+│
+├── models
+│   └── handwritten_letter_model.h5
+│
+├── src
+│   ├── train_model.py
+│   ├── preprocess.py
+│   ├── predict_letter.py
+│   └── draw_predict.py
+│
+├── results
+│   ├── accuracy_plot.png
+│   └── confusion_matrix.png
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
-------------------------------------------------------------------------
+---
 
-# Technology Stack
-
-  Component                 Technology
-  ------------------------- --------------------
-  Programming Language      Python
-  Deep Learning Framework   TensorFlow / Keras
-  Data Processing           Pandas
-  Numerical Computing       NumPy
-  Visualization             Matplotlib
-  Image Processing          OpenCV
-
-------------------------------------------------------------------------
-
-# Project Structure
-
-    Letter_recognition
-    │
-    ├── dataset
-    │   └── A_Z Handwritten Data.csv
-    │
-    ├── models
-    │   └── handwritten_letter_model.h5
-    │
-    ├── src
-    │   ├── train_model.py
-    │   ├── preprocess.py
-    │   ├── predict_letter.py
-    │   └── draw_predict.py
-    │
-    ├── results
-    │   ├── accuracy_plot.png
-    │   └── confusion_matrix.png
-    │
-    ├── requirements.txt
-    ├── README.md
-    └── .gitignore
-
-------------------------------------------------------------------------
-
-# Installation
+## Installation
 
 Clone the repository
 
-    git clone https://github.com/MythriReddy-Yampati/handwritten-letter-recognition.git
-    cd handwritten-letter-recognition
+```
+git clone https://github.com/MythriReddy-Yampati/handwritten-letter-recognition.git
+cd handwritten-letter-recognition
+```
 
 Install dependencies
 
-    pip install -r requirements.txt
+```
+pip install -r requirements.txt
+```
 
-------------------------------------------------------------------------
+---
 
-# Training the Model
+## Training the Model
 
-    python src/train_model.py
+```
+python src/train_model.py
+```
 
-This will:
+---
 
--   train the neural network
--   generate accuracy graphs
--   generate a confusion matrix
--   save the trained model
+## Predicting Letters from Image
 
-------------------------------------------------------------------------
+```
+python src/predict_letter.py
+```
 
-# Predicting Letters from an Image
+---
 
-    python src/predict_letter.py
+## Drawing and Predicting Letters
 
-Then provide the image path when prompted.
+```
+python src/draw_predict.py
+```
 
-------------------------------------------------------------------------
+### Controls
 
-# Drawing and Predicting Letters
+| Action | Key |
+|------|------|
+| Draw | Mouse |
+| Predict | P |
+| Clear | C |
+| Quit | Q |
 
-    python src/draw_predict.py
+---
 
-Controls
+## Future Improvements
 
-  Action    Key
-  --------- -------
-  Draw      Mouse
-  Predict   P
-  Clear     C
-  Quit      Q
+- Recognizing handwritten words
+- Improving prediction for drawn characters
+- Building a graphical interface
+- Deploying as a web application
 
-------------------------------------------------------------------------
+---
 
-# Future Improvements
+## Author
 
-Possible improvements include:
+**Mythri Reddy**
 
--   recognizing handwritten words
--   improving prediction for drawn characters
--   building a graphical interface
--   deploying the model as a web application
-
-------------------------------------------------------------------------
-
-# Author
-
-Mythri Reddy
-
-This project demonstrates handwritten character recognition using deep
-learning and convolutional neural networks.
+This project demonstrates handwritten character recognition using deep learning and convolutional neural networks.
